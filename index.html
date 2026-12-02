@@ -1,74 +1,134 @@
 
-const whatsapp = "917719941151";
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PearlNest | Handmade With Love</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#fffaf7;color:#493b39}
+header{text-align:center;padding:25px 12px;background:#f4e5df}
+.logo{font-size:34px;font-family:Georgia,serif;letter-spacing:3px}
+header p{font-size:13px;letter-spacing:2px}
+nav{display:flex;justify-content:center;gap:20px;padding:14px;flex-wrap:wrap;background:white}
+nav a{color:#59433e;text-decoration:none;font-size:14px}
+.hero{text-align:center;padding:65px 15px;background:#ead5cc}
+.hero h1{font-family:Georgia,serif;font-size:36px}
+.hero p{font-size:15px}
+.btn{display:inline-block;background:#65463e;color:white;padding:12px 24px;border-radius:25px;text-decoration:none;margin-top:12px}
+section{padding:35px 15px;text-align:center}
+h2{font-family:Georgia,serif;font-size:27px}
+.filters{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:20px 0}
+.filter{border:1px solid #b99488;background:white;padding:9px 14px;border-radius:20px;color:#65463e}
+.filter.active{background:#65463e;color:white}
+.products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;max-width:850px;margin:auto}
+.product{background:white;border-radius:12px;overflow:hidden;padding-bottom:15px}
+.photo{height:145px;background:#f1e5df;display:flex;align-items:center;justify-content:center;font-size:48px}
+.photo img{width:100%;height:100%;object-fit:cover}
+.product h3{font-size:15px;margin:12px 5px 5px}
+.product p{font-size:13px;color:#8b7068}
+.product a{display:inline-block;background:#65463e;color:white;text-decoration:none;padding:9px 13px;border-radius:20px;font-size:12px}
+.about{background:#f4e5df}
+footer{background:#493b39;color:white;padding:25px;text-align:center;font-size:13px}
+@media(min-width:650px){.products{grid-template-columns:repeat(3,1fr)}.photo{height:210px}}
+</style>
+</head>
+<body>
 
-// Add or edit your products here.
-// Put photo paths in the image field when you upload product photos.
-const products = [
-  {name:"Pearl Hand Purse", category:"Purses", price:"Ask for price", image:"", emoji:"👜"},
-  {name:"Beaded Mini Purse", category:"Purses", price:"Ask for price", image:"", emoji:"👛"},
-  {name:"Jewellery Set", category:"Jewellery", price:"Ask for price", image:"", emoji:"💎"},
-  {name:"Pearl Bracelet", category:"Bracelets", price:"Ask for price", image:"", emoji:"🤍"},
-  {name:"Beaded Bracelet", category:"Bracelets", price:"Ask for price", image:"", emoji:"📿"},
-  {name:"Hairpins", category:"Hairpins", price:"Ask for price", image:"", emoji:"🎀"},
-  {name:"Mini Keychain", category:"Keychains", price:"Ask for price", image:"", emoji:"🧸"},
-  {name:"A-shaped Keychain", category:"Keychains", price:"Ask for price", image:"", emoji:"🔑"},
-  {name:"Handmade Necklace", category:"Necklaces", price:"Ask for price", image:"", emoji:"📿"},
-  {name:"Ladies' Belt", category:"Ladies' belts", price:"Ask for price", image:"", emoji:"✨"}
+<header>
+<div class="logo">PearlNest</div>
+<p>HANDMADE WITH LOVE ♡</p>
+</header>
+
+<nav>
+<a href="#home">Home</a>
+<a href="#shop">Shop</a>
+<a href="#about">About</a>
+<a href="#contact">Contact</a>
+</nav>
+
+<div class="hero" id="home">
+<h1>Little Things, Big Love</h1>
+<p>Beautiful handmade creations made just for you.</p>
+<a class="btn" href="#shop">Explore Collection</a>
+</div>
+
+<section id="shop">
+<h2>Our Collection</h2>
+<p>Find something special for yourself.</p>
+<div class="filters" id="filters"></div>
+<div class="products" id="products"></div>
+</section>
+
+<section class="about" id="about">
+<h2>About PearlNest</h2>
+<p>Every piece is handmade with love, creativity and care.</p>
+<p>Thank you for supporting our small business ♡</p>
+</section>
+
+<section id="contact">
+<h2>Let's Connect</h2>
+<p>Have a question or want to order?</p>
+<a class="btn" href="https://wa.me/917719941151">Chat on WhatsApp</a>
+</section>
+
+<footer>
+<p>© 2026 PearlNest</p>
+<p>Handmade with ♡</p>
+</footer>
+
+<script>
+const whatsapp="917719941151";
+
+const products=[
+{name:"Pearl Hand Purse",category:"Purses",emoji:"👛",image:""},
+{name:"Beaded Mini Purse",category:"Purses",emoji:"👜",image:""},
+{name:"Jewellery Set",category:"Jewellery",emoji:"💎",image:""},
+{name:"Pearl Bracelet",category:"Bracelets",emoji:"📿",image:""},
+{name:"Beaded Bracelet",category:"Bracelets",emoji:"🤍",image:""},
+{name:"Hairpins",category:"Hairpins",emoji:"🎀",image:""},
+{name:"Mini Keychain",category:"Keychains",emoji:"🔑",image:""},
+{name:"A-shaped Keychain",category:"Keychains",emoji:"✨",image:""},
+{name:"Handmade Necklace",category:"Necklaces",emoji:"📿",image:""},
+{name:"Ladies' Belt",category:"Ladies Belts",emoji:"🤎",image:""}
 ];
 
-const categories = ["All", ...new Set(products.map(p => p.category))];
+const categories=["All",...new Set(products.map(p=>p.category))];
+const filters=document.getElementById("filters");
+const container=document.getElementById("products");
 
-const filters = document.getElementById("filters");
-const container = document.getElementById("products");
-
-function showFilters() {
-  filters.innerHTML = categories.map(category =>
-    `<button class="filter ${category === "All" ? "active" : ""}"
-    data-category="${category}">${category}</button>`
-  ).join("");
+function showFilters(){
+filters.innerHTML=categories.map(c=>
+`<button class="filter ${c==="All"?"active":""}" data-category="${c}">${c}</button>`
+).join("");
 }
 
-function showProducts(category = "All") {
-  const list = category === "All"
-    ? products
-    : products.filter(p => p.category === category);
-
-  container.innerHTML = list.map(p => {
-    const message = encodeURIComponent(
-      `Hi PearlNest! I am interested in ${p.name}. Is it available?`
-    );
-
-    const photo = p.image
-      ? `<img src="${p.image}" alt="${p.name}">`
-      : `<div class="placeholder">${p.emoji}</div>`;
-
-    return `
-      <article class="product">
-        ${photo}
-        <h3>${p.name}</h3>
-        <p>${p.price}</p>
-        <a href="https://wa.me/${whatsapp}?text=${message}"
-           target="_blank" rel="noopener">Enquire on WhatsApp ↗</a>
-      </article>
-    `;
-  }).join("");
+function showProducts(category="All"){
+const list=category==="All"?products:products.filter(p=>p.category===category);
+container.innerHTML=list.map(p=>{
+const message=encodeURIComponent("Hi PearlNest! I am interested in "+p.name+". Is it available?");
+const photo=p.image?`<img src="${p.image}" alt="${p.name}">`:p.emoji;
+return `<article class="product">
+<div class="photo">${photo}</div>
+<h3>${p.name}</h3>
+<p>Price: Ask for price</p>
+<a href="https://wa.me/${whatsapp}?text=${message}" target="_blank">Enquire on WhatsApp</a>
+</article>`;
+}).join("");
 }
 
-filters.addEventListener("click", event => {
-  const button = event.target.closest("button[data-category]");
-  if (!button) return;
-
-  document.querySelectorAll(".filter").forEach(b =>
-    b.classList.remove("active")
-  );
-
-  button.classList.add("active");
-  showProducts(button.dataset.category);
-});
-
-document.getElementById("menuBtn").addEventListener("click", () => {
-  document.getElementById("nav").classList.toggle("open");
+filters.addEventListener("click",e=>{
+const button=e.target.closest("button");
+if(!button)return;
+filters.querySelectorAll("button").forEach(b=>b.classList.remove("active"));
+button.classList.add("active");
+showProducts(button.dataset.category);
 });
 
 showFilters();
 showProducts();
+</script>
+
+</body>
+</html>
